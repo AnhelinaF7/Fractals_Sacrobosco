@@ -1,151 +1,185 @@
-# Fractal Explorer
+Sierpinski Triangle – demonstrates recursive geometric patterns.
+Koch Snowflake – explores recursive curve construction.
+Koch Anti-Snowflake – explores recursive curve construction.
 
-An interactive educational application for exploring mathematical fractals. The project allows users to visualise different fractals, experiment with mathematical parameters, change colours, zoom into visualisations and download generated images.
+# Installation and Usage Guide
 
-## 1. Project Features
+## 1. Requirements
 
-The application currently supports six types of fractals:
+Before using the project, make sure you have installed:
 
-- **Julia Set** – explores complex dynamical systems using a fixed complex parameter.
-- **Mandelbrot Set** – visualises the famous Mandelbrot set.
-- **Sierpinski Triangle** – demonstrates recursive geometric patterns.
-- **Koch Snowflake** – explores recursive curve construction.
-- **Koch Anti-Snowflake** – explores recursive curve construction.
-- **Fractal Tree** – generates branching structures using recursion.
-- **Newton Fractal** – visualises the basins of attraction of Newton's method.
+- Python 3.10 or newer
+- pip (Python package installer)
+- An IDE or code editor (e.g. PyCharm or Visual Studio Code)
 
-Users can:
-- Select a fractal from the home page.
-- Adjust mathematical parameters using interactive controls.
-- Change colour maps and visualisation settings.
-- Zoom in and change the position of the complex plane.
-- Download generated fractals as PNG images.
+## 2. Installation
 
-## 2. Requirements
+### Step 1: Clone or download the project
 
-Before running the project, make sure you have installed:
-
-- Python 3.13 or newer (recommended).
-- PyCharm
-- Git.
-- pip (Python package installer).
-
-## 3. Download the Project from GitHub
-
-Open your terminal (or the terminal in PyCharm) and run:
+Download the project from GitHub or clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+git clone <repository-url>
 ```
 
-Replace `YOUR-USERNAME` and `YOUR-REPOSITORY` with the actual GitHub username and repository name.
-
-Navigate into the downloaded project folder:
+Navigate to the project directory:
 
 ```bash
-cd Fractal-Explorer
+cd <project-folder>
 ```
 
-## 4. Create a Virtual Environment (Recommended)
+### Step 2: Create a virtual environment (recommended)
 
-A virtual environment keeps the project's dependencies separate from other Python projects.
-
-**macOS / Linux:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+Create a virtual environment to keep project dependencies separate:
 
 **Windows:**
-
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+python -m venv venv
+venv\Scripts\activate
 ```
 
-After activation, you should see `(.venv)` in your terminal.
-
-## 5. Install Dependencies
-
-Install the libraries required by the application:
-
+**macOS / Linux:**
 ```bash
-python -m pip install --upgrade pip
-python -m pip install numpy matplotlib streamlit
+python3 -m venv venv
+source venv/bin/activate
 ```
 
-These packages are used for:
+### Step 3: Install the required libraries
 
-- **NumPy** – numerical calculations and array operations.
-- **Matplotlib** – generating and displaying fractal visualisations.
-- **Streamlit** – building the interactive web application.
-
-## 6. Run the Application
-
-Make sure you are in the main project directory and that your virtual environment is activated.
-
-Run:
+Install the required Python libraries using pip:
 
 ```bash
-streamlit run app.py
+pip install numpy matplotlib
 ```
 
-Streamlit will start a local development server and usually open the application automatically in your web browser.
+The project uses:
 
-If it does not open automatically, copy the local URL displayed in the terminal (usually `http://localhost:8501`) into your browser.
+- **NumPy** – for mathematical calculations and numerical operations.
+- **Matplotlib** – for generating and displaying fractal visualisations.
 
-## 7. Project Structure
+## 3. Project Files
 
-The project should have the following structure:
+The project contains the following main files:
+
+| File | Description |
+|---|---|
+| `fractals_Sacrobosco.py` | Contains the fractal classes and their methods. |
+| `test_fractals_Sacrobosco.py` | Demonstrates how to create, configure and display the fractals. |
+
+## 4. Running the Project
+
+To run the example test file, execute:
+
+```bash
+python test_fractals_Sacrobosco.py
+```
+
+The program allows users to enter parameters for each fractal, including:
+
+- **Depth** – controls the number of recursive iterations and the level of detail.
+- **Size** – controls the overall size of the fractal.
+- **Colour** – determines the colour of the visualisation.
+- **Line_width** – controls the number of line width.
+
+The program then generates and displays the following fractals:
+
+1. Sierpinski Triangle
+2. Koch Snowflake
+3. Koch Anti-Snowflake
+
+## 5. Writing Your Own Tests
+
+You can create your own Python file to experiment with the fractals and their parameters.
+
+### Step 1: Create a new Python file
+
+For example:
 
 ```text
-Fractal-Explorer/
-│
-├── app.py
-│
-├── fractals.py
-│
-├── Pictures/
-│   ├── JuliaSetPic.jpeg
-│   ├── MandelbrotSetPic.jpeg
-│   ├── SierpinskiTrianglePic.jpeg
-│   ├── KochSnowflakePic.jpeg
-|   ├── KochAntiSnowflakePic.png
-│   ├── FractalTreePic.jpeg
-│   └── NewtonFractalPic.jpeg
-│
-├── README.md
-│
-└── test_fractals.py
+my_fractal_test.py
 ```
 
-**Important:** Keep `app.py`, `fractals.py` and the `Pictures` folder in the same main project directory. Do not rename or move the image files unless you also update their paths in `app.py`.
+### Step 2: Import the fractal classes
 
+```python
+import matplotlib.pyplot as plt
 
-
-## 8. Stopping the Application
-
-To stop the local Streamlit server, return to the terminal and press:
-
-```text
-Ctrl + C
+from fractals_Sacrobosco import (
+    SierpinskiTriangle,
+    KochSnowflake,
+    KochAntiSnowflake
+)
 ```
 
-## 9. Contributing to the Project
+### Step 3: Create a fractal object
 
-All group members are welcome to explore the code, test the fractal algorithms, identify bugs and suggest improvements.
+For example, to create a Sierpinski Triangle:
 
-Before making changes, it is recommended to pull the latest version of the repository:
-
-```bash
-git pull
+```python
+sierpinski = SierpinskiTriangle(
+    depth=5,
+    size=2,
+    colour="violet"
+)
 ```
 
-After making changes, remember to test the application before committing your work.
+To create a Koch Snowflake:
 
----
+```python
+snowflake = KochSnowflake(
+    depth=4,
+    size=2,
+    colour="blue",
+    line_width=1.5
+)
+```
 
-**Fractal Explorer**  
-*An educational project in computational mathematics.*  
-Developed by the Sacrobosco group.
+To create a Koch Anti-Snowflake:
+
+```python
+antisnowflake = KochAntiSnowflake(
+    depth=4,
+    size=2,
+    colour="purple",
+    line_width=1.5
+)
+```
+
+### Step 4: Display your fractal
+
+Use the `.plot()` method to generate the visualisation:
+
+```python
+sierpinski.plot()
+snowflake.plot()
+antisnowflake.plot()
+
+plt.show()
+```
+
+### Step 5: Experiment with parameters
+
+You can change the parameters to explore how they affect the fractal.
+
+For example:
+
+```python
+sierpinski = SierpinskiTriangle(
+    depth=6,
+    size=3,
+    colour="red"
+)
+```
+
+Try experimenting with:
+
+- Different depth values.
+- Different sizes.
+- Different colours.
+- Different line widths (for Koch Snowflake and Koch Anti-Snowflake).
+
+Make sure that the parameter values satisfy the validation rules implemented in the corresponding fractal classes.
+
+## 6. Saving Fractal Visualisations
+
+If the `.plot()` method supports the `save_path` parameter, you can
