@@ -2,6 +2,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 class KochAntiSnowflake:
+
+    """A Koch anti-snowflake. It starts with a triangle and, at each iteration,
+    replaces the middle third of every side with two sides of a smaller triangle that point inwards.
+    The depth is how many times this is repeated (a depth of 0 is just a triangle),
+    the size is the side length of the starting triangle,
+    and the colour and line width control how the shape is drawn."""
+
     def __init__(self, depth=3, size=2.0, colour="blue", line_width=1.5):
         self.depth = depth
         self.size = size
@@ -9,6 +16,9 @@ class KochAntiSnowflake:
         self.line_width = line_width
         self._validate_parameters()
     def _validate_parameters(self):
+        """Checks the parameters and raises a ValueError if any of them are invalid
+        (for example a negative depth)."""
+
         if (isinstance(self.depth, bool) or not isinstance(self.depth, (int, np.integer)) or self.depth < 0):
             raise ValueError("depth must be a non-negative integer.")
         if (isinstance(self.size, bool) or not np.isscalar(self.size) or not np.isfinite(self.size) or self.size <= 0):
@@ -18,6 +28,12 @@ class KochAntiSnowflake:
         if not isinstance(self.colour, str):
             raise ValueError("colour must be a string.")
     def _generate_next_iteration(self, points):
+        """Does one iteration of the construction. It takes the points of the current shape as a numpy array,
+        with the first point repeated at the end, and splits each segment into thirds.
+        The middle third is replaced by two sides of a triangle, found by rotating it by 60 degrees,
+        and the points of the new shape are returned as a numpy array.
+        The bumps only point inwards if the points go around the shape anticlockwise."""
+
         new_points = []
         angle = np.radians(60)
         rotation = np.array([ [np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)] ])
@@ -32,12 +48,21 @@ class KochAntiSnowflake:
         new_points.append(points[-1])
         return np.asarray(new_points, dtype=float)
     def calculate(self):
+        """Calculates the points of the anti-snowflake by starting with a triangle and repeating the construction
+        `depth` times. It returns a numpy array of the x and y coordinates in the order they are drawn,
+        which has 3 * (4 ** depth) + 1 points because the first point is repeated at the end to close the shape."""
+
         height = np.sqrt(3) * self.size / 2
         points = np.array([ [0.0, 0.0], [self.size, 0.0], [self.size / 2, height], [0.0, 0.0] ])
         for _ in range(self.depth):
             points = self._generate_next_iteration(points)
         return points
     def plot(self, title="Koch Anti-Snowflake", figsize=(8, 8), save_path=None, dpi=150):
+        """Plots the anti-snowflake with the given title and figure size.
+        If a save_path is given, the picture is saved there at the given dpi,
+        otherwise it is not saved. The figure is not shown, so use plt.show()
+        to display it. It returns the matplotlib figure and axes."""
+
         points = self.calculate()
         fig, ax = plt.subplots(figsize=figsize)
         height = np.sqrt(3) * self.size / 2
@@ -56,6 +81,12 @@ class KochAntiSnowflake:
         return fig, ax
 
 class SierpinskiTriangle:
+
+    """A Sierpinski triangle. It starts with a triangle and, at each iteration,
+    replaces every triangle with three triangles of half the side length, leaving the middle one empty.
+    The depth is how many times this is repeated (a depth of 0 is just the triangle),
+    the size is the side length of the starting triangle, and the colour and background colour control how it is drawn."""
+
     def __init__(self, depth=5, size= 2.0, colour="pink", background_colour="white"):
         self.depth = depth
         self.size = size
@@ -64,6 +95,9 @@ class SierpinskiTriangle:
         self._validate_parameters()
 
     def _validate_parameters(self):
+        """Checks the parameters and raises a ValueError if any of them are invalid,
+        for example a size of zero."""
+
         if (isinstance(self.depth, bool) or not isinstance(self.depth, (int, np.integer)) or self.depth < 0):
             raise ValueError("depth must be a non-negative integer.")
         if not np.isfinite(self.size) or self.size <= 0:
@@ -74,9 +108,16 @@ class SierpinskiTriangle:
             raise ValueError("background_colour must be a string.")
 
     def _midpoint(self, point1, point2):
+        """Returns the point exactly halfway between the two points given."""
+
         return (point1 + point2) / 2
 
     def calculate(self):
+        """Calculates the triangles of the Sierpinski triangle.
+        Each iteration replaces every triangle with three smaller ones,
+        found using the midpoints of its sides. It returns a list of (3 ** depth) triangles,
+        where each triangle is a numpy array of its three corner points."""
+
         height = self.size * np.sqrt(3) / 2
         initial_triangle = np.array([ [-self.size / 2, -height / 3], [self.size / 2, -height / 3], [0, 2 * height / 3] ])
         triangles = [initial_triangle]
@@ -92,6 +133,12 @@ class SierpinskiTriangle:
         return triangles
 
     def plot(self, title="Sierpinski Triangle", figsize=(9, 9), save_path=None, dpi=150, show_axes=False, colour=None, background_colour=None):
+        """Plots the Sierpinski triangle with the given title and figure size.
+        The axes are hidden unless show_axes is True. The colour and background_colour can
+        be given to override the ones the object was created with.
+        If a save_path is given, the picture is saved there at the given dpi. The figure is not shown, so use plt.show()
+        to display it. It returns the matplotlib figure and axes."""
+
         selected_colour = colour or self.colour
         selected_background = (background_colour or self.background_colour)
         triangles = self.calculate()
@@ -118,6 +165,13 @@ class SierpinskiTriangle:
         return fig, ax
 
 class KochSnowflake:
+
+    """A Koch snowflake. It starts with a triangle and, at each iteration,
+    replaces the middle third of every side with two sides of a smaller triangle that point outwards.
+    The depth is how many times this is repeated (a depth of 0 is just the triangle).
+    The size is the side length of the starting triangle, and the colour and line width control
+    how the shape is drawn."""
+
     def __init__(self, depth=3, size= 2.0, colour="aqua", line_width=1.5):
             self.depth = depth
             self.size = size
@@ -126,6 +180,9 @@ class KochSnowflake:
             self._validate_parameters()
 
     def _validate_parameters(self):
+        """Checks the parameters and raises a ValueError if any of them are invalid,
+        for example a negative depth."""
+
         if isinstance(self.depth, bool) or not isinstance(self.depth, (int, np.integer)) or self.depth < 0:
             raise ValueError("depth must be a non-negative integer.")
         if not np.isfinite(self.size) or self.size <= 0:
@@ -136,6 +193,12 @@ class KochSnowflake:
             raise ValueError("colour must be a string.")
 
     def calculate(self):
+        """Calculates the points of the snowflake by starting with a triangle and repeating the
+        construction `depth` times. The middle third of each side is rotated by -60 degrees to find
+        the tip of the new triangle, which makes it point outwards. It returns a numpy array of the x and y
+        coordinates in the order they are drawn, which has 3 * (4 ** depth) + 1 points because the first
+        point is repeated at the end to close the shape."""
+
         height = self.size * np.sqrt(3) / 2
         points = [ np.array([0.0, 0.0]), np.array([self.size, 0.0]), np.array([self.size / 2, height]) ]
         for _ in range(self.depth):
@@ -155,6 +218,14 @@ class KochSnowflake:
         return np.array(points)
 
     def plot(self, colour=None, line_width=None, show_axes=False, title="Koch Snowflake", figsize=(9, 9), save_path=None, dpi=150):
+
+        """Plots the snowflake with the given title and figure size.
+        The colour and line_width can be given to override the ones the object was created with,
+        and a ValueError is raised if the line width is not positive.
+        The axes are hidden unless show_axes is True. The shape is shrunk and moved slightly so that it fits in the plot.
+        If a save_path is given, the picture is saved there at the given dpi. The figure is not shown, so use plt.show()
+        to display it. It returns the matplotlib figure and axes."""
+
         selected_colour = colour or self.colour
         selected_width = (line_width if line_width is not None else self.line_width)
         if (not np.isfinite(selected_width) or selected_width <= 0):
