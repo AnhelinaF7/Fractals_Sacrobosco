@@ -1,4 +1,4 @@
-# Contributions to Fractals
+# Team Sacrobosco: Project Contributions
 
 ### Library File: Anhelina F
 Source search,
