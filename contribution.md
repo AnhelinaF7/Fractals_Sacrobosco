@@ -5,10 +5,11 @@ Source search,
 Reference research,
 Formula generalisation,
 Writing code.
-### Docstrings: Oliver A
 ### Library Test File: Anhelina F
 Testing library functions.
+### Docstrings: Oliver A
 ### README File: Sam P
 Preparing the project for launch.
-### 2 Page Paper: Heidi C, Oliver A
+### 3 Page Paper: Heidi C, Oliver A
+### References: Heidi C
 ### Presentation: Oliver A
