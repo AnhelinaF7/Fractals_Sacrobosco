@@ -12,4 +12,4 @@ Testing library functions.
 Preparing the project for launch.
 ### 3 Page Paper: Heidi C, Oliver A
 ### References: Heidi C
-### Presentation: Oliver A
+### Presentation: Oliver A, Sam P
