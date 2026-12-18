@@ -8,7 +8,7 @@ Writing code.
 ### Library Test File: Anhelina F
 Testing library functions.
 ### Docstrings: Oliver A
-### README File: Sam P, Anhelina F
+### README File: Sam P
 Preparing the project for launch.
 ### 3 Page Paper: Heidi C, Oliver A
 ### References: Heidi C
