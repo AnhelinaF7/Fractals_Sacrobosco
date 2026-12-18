@@ -1,7 +1,13 @@
+""" A demonstration of the fractals_Sacrobosco library.
+It first plots the three fractals with fixed settings, then asks for a depth,
+size and colour and plots them again."""
+
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import is_color_like
 from Sacrobasco_Project.fractals import (SierpinskiTriangle, KochSnowflake, KochAntiSnowflake)
 def get_depth():
+    """Asks for a depth until a valid one is entered, and returns it as a whole number from 0 to 6."""
     while True:
         try:
             depth = int(input("Enter depth (0-6): "))
@@ -11,6 +17,7 @@ def get_depth():
         except ValueError:
             print("Please enter a valid integer.")
 def get_size():
+    """Asks for a size until a valid one is entered, and returns it as a number from 0.5 to 4."""
     while True:
         try:
             size = float(input("Enter size (0.5-4): "))
@@ -20,12 +27,14 @@ def get_size():
         except ValueError:
             print("Please enter a valid number.")
 def get_color():
+    """Asks for a colour until one that matplotlib recognises is entered, and returns it as a string."""
     while True:
         colour = input("Enter colour (e.g. blue, violet, green, red, pink, orange, black): ")
         if is_color_like(colour):
             return colour
         print("Invalid colour. Please try again.")
 def get_line_width():
+    """Asks for a line width until a valid one is entered, and returns it as a whole number from 0 to 6."""
     while True:
         try:
             line_width = int(input("Enter line width (0-6): "))
